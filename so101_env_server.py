@@ -96,6 +96,7 @@ class SimEnv:
         self.body_jaw = mujoco.mj_name2id(self.m, mujoco.mjtObj.mjOBJ_BODY, "moving_jaw_so101_v1")
         self.body_gripper = mujoco.mj_name2id(self.m, mujoco.mjtObj.mjOBJ_BODY, "gripper")
         self.body_bolt = mujoco.mj_name2id(self.m, mujoco.mjtObj.mjOBJ_BODY, "bolt")
+        self.body_cube = mujoco.mj_name2id(self.m, mujoco.mjtObj.mjOBJ_BODY, "cube")
         self.body_bracket = mujoco.mj_name2id(self.m, mujoco.mjtObj.mjOBJ_BODY, "bracket")
         self.variant = {}
         self.pin_spawn = None
@@ -309,6 +310,11 @@ class SimEnv:
                     self.d.qpos[adr:adr + 3] = self.variant["pin_pos"]
                     if self.variant.get("pin_quat"):
                         self.d.qpos[adr + 3:adr + 7] = self.variant["pin_quat"]
+            for obj_name, obj_xyz in (self.variant.get("objects") or {}).items():
+                jid = mujoco.mj_name2id(self.m, mujoco.mjtObj.mjOBJ_JOINT, f"{obj_name}_free")
+                if jid >= 0 and len(obj_xyz) >= 3:
+                    adr = self.m.jnt_qposadr[jid]
+                    self.d.qpos[adr:adr + 3] = obj_xyz
             if self.body_bracket >= 0:
                 self.socket_face_x = float(self.m.body_pos[self.body_bracket][0] + 0.012)
             mujoco.mj_forward(self.m, self.d)
@@ -404,6 +410,7 @@ class SimEnv:
                 "cup_to_tray_xy": [round(float(dx), 4), round(float(dy), 4)],
                 "cup_in_tray": in_tray,
                 "bolt_position_m": ([round(float(v), 4) for v in self.d.xpos[self.body_bolt]] if self.body_bolt >= 0 else None),
+                "cube_position_m": ([round(float(v), 4) for v in self.d.xpos[self.body_cube]] if self.body_cube >= 0 else None),
                 "bracket_position_m": ([round(float(v), 4) for v in self.d.xpos[self.body_bracket]] if self.body_bracket >= 0 else None),
                 "pin_spawn_m": ([round(float(v), 4) for v in self.pin_spawn] if self.pin_spawn is not None else None),
                 "socket_face_x_m": round(self.socket_face_x, 4),
