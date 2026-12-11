@@ -1,0 +1,138 @@
+{
+  "task": "pick_and_place",
+  "success": true,
+  "slid": true,
+  "at_target": true,
+  "task_state": {
+    "in_tray": true,
+    "upright": true,
+    "lifted": false,
+    "released": false,
+    "settled": true
+  },
+  "final_observe": {
+    "sim_time_s": 43.53,
+    "joints_rad": [
+      0.7627,
+      -0.0897,
+      0.6375,
+      0.6218,
+      0.0728,
+      1.7453
+    ],
+    "eef_position_m": [
+      0.1982,
+      -0.1531,
+      0.0157
+    ],
+    "eef_rpy_rad": [
+      -0.0241,
+      1.1697,
+      -0.7627
+    ],
+    "gripper_opening": 1.0,
+    "cup_position_m": [
+      0.1721,
+      -0.1452,
+      0.0103
+    ],
+    "jaw_position_m": [
+      0.2091,
+      -0.1363,
+      0.0953
+    ],
+    "gripper_body_position_m": [
+      0.176,
+      -0.1313,
+      0.1092
+    ],
+    "cup_upright": 1.0,
+    "cup_speed_m_s": 0.0003,
+    "gripper_touching_cup": true,
+    "tray_center_m": [
+      0.2,
+      -0.16,
+      0.0
+    ],
+    "cup_to_tray_xy": [
+      -0.0279,
+      0.0148
+    ],
+    "cup_in_tray": true,
+    "task_state": {
+      "in_tray": true,
+      "upright": true,
+      "lifted": false,
+      "released": false,
+      "settled": true
+    },
+    "task_success": false
+  },
+  "debug_contacts": {
+    "contacts": [
+      {
+        "bodies": [
+          "cup",
+          "gripper"
+        ],
+        "pos": [
+          0.1911,
+          -0.1509,
+          0.0133
+        ],
+        "depth": -0.00022
+      },
+      {
+        "bodies": [
+          "cup",
+          "tray"
+        ],
+        "pos": [
+          0.1534,
+          -0.1379,
+          0.0077
+        ],
+        "depth": -0.00064
+      },
+      {
+        "bodies": [
+          "cup",
+          "tray"
+        ],
+        "pos": [
+          0.1793,
+          -0.1265,
+          0.0077
+        ],
+        "depth": -0.00062
+      },
+      {
+        "bodies": [
+          "cup",
+          "tray"
+        ],
+        "pos": [
+          0.1907,
+          -0.1524,
+          0.0077
+        ],
+        "depth": -0.00067
+      },
+      {
+        "bodies": [
+          "cup",
+          "tray"
+        ],
+        "pos": [
+          0.1648,
+          -0.1638,
+          0.0077
+        ],
+        "depth": -0.00068
+      }
+    ],
+    "cup_z": 0.0103
+  },
+  "episode_id": "ep_070",
+  "video": "/home/alex/Repo/so101-sim-agent/episodes/ep_070/episode.mp4"
+}

@@ -1,0 +1,19 @@
+{"t": 0.0, "intent": "/move_joints", "body": {"targets": [-0.07, -0.44, 1.43, -0.86, 0.0], "duration_s": 3.0}}
+{"t": 3.3, "action": {"type": "move_joints", "targets": [-0.07, -0.44, 1.43, -0.86, 0.0], "duration_s": 3.0}}
+{"t": 3.3, "intent": "/gripper", "body": {"opening": 1.0, "duration_s": 2.0}}
+{"t": 5.6, "action": {"type": "gripper", "opening": 1.0, "duration_s": 2.0}}
+{"t": 5.6, "intent": "/move_eef", "body": {"pos": [0.2, -0.16, 0.0304], "duration_s": 4.0, "orient_mode": "free"}}
+{"t": 10.09, "action": {"type": "move_eef", "pos": [0.2, -0.16, 0.0304], "rpy": null, "orient_mode": "free", "roll": null, "axis": null, "duration_s": 4.0, "n_waypoints": 12}}
+{"t": 10.09, "intent": "/gripper", "body": {"opening": 0.0, "duration_s": 3.0}}
+{"t": 13.39, "action": {"type": "gripper", "opening": 0.0, "duration_s": 3.0}}
+{"t": 13.39, "intent": "/move_eef", "body": {"pos": [0.2, -0.16, 0.0184], "duration_s": 4.0, "orient_mode": "free"}}
+{"t": 17.84, "action": {"type": "move_eef", "pos": [0.2, -0.16, 0.0184], "rpy": null, "orient_mode": "free", "roll": null, "axis": null, "duration_s": 4.0, "n_waypoints": 3}}
+{"t": 17.84, "intent": "/gripper", "body": {"opening": 0.0, "duration_s": 3.0}}
+{"t": 21.14, "action": {"type": "gripper", "opening": 0.0, "duration_s": 3.0}}
+{"t": 21.14, "intent": "/move_eef", "body": {"pos": [0.2, -0.16, 0.005399999999999999], "duration_s": 4.0, "orient_mode": "free"}}
+{"t": 25.44, "action": {"type": "move_eef", "pos": [0.2, -0.16, 0.0054], "rpy": null, "orient_mode": "free", "roll": null, "axis": null, "duration_s": 4.0, "n_waypoints": 3}}
+{"t": 25.44, "intent": "/gripper", "body": {"opening": 0.0, "duration_s": 3.0}}
+{"t": 28.74, "action": {"type": "gripper", "opening": 0.0, "duration_s": 3.0}}
+{"t": 28.74, "intent": "/debug_contacts", "body": {}}
+{"t": 28.74, "intent": "/episode/finish", "body": {}}
+{"t": 28.74, "intent": "/reset", "body": {}}

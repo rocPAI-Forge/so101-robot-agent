@@ -1,0 +1,116 @@
+<mujoco model="so101_task">
+  <include file="so101/so101_new_calib.xml"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="160" elevation="-20"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+    <material name="cup_mat" rgba="0.2 0.6 0.9 1"/>
+    <material name="tray_mat" rgba="0.85 0.85 0.88 1"/>
+    <material name="tray_in" rgba="0.6 0.6 0.65 1"/>
+    <!-- forma 生成的网格资产（bracket.stl，模型单位 mm → 缩放 0.001 到 m） -->
+    <mesh name="bracket_p0" file="bracket_p0.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p1" file="bracket_p1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p2" file="bracket_p2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p3" file="bracket_p3.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p4" file="bracket_p4.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p5" file="bracket_p5.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p6" file="bracket_p6.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p7" file="bracket_p7.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p8" file="bracket_p8.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p9" file="bracket_p9.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p10" file="bracket_p10.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p11" file="bracket_p11.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p12" file="bracket_p12.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p13" file="bracket_p13.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p14" file="bracket_p14.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p15" file="bracket_p15.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p16" file="bracket_p16.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p17" file="bracket_p17.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p18" file="bracket_p18.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p19" file="bracket_p19.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p20" file="bracket_p20.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p21" file="bracket_p21.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p22" file="bracket_p22.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p23" file="bracket_p23.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p24" file="bracket_p24.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p25" file="bracket_p25.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p26" file="bracket_p26.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p27" file="bracket_p27.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_p28" file="bracket_p28.stl" scale="0.001 0.001 0.001"/>
+    <!-- 螺栓 -->
+    <mesh name="bolt" file="bolt.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 3.5" dir="0 0 -1" directional="true"/>
+    <geom name="floor" size="0 0 0.05" pos="0 0 0" type="plane" material="groundplane"/>
+
+    <!-- 任务对象：平躺圆片/plank（route A：刃面压合，直径4cm×厚6mm） -->
+    <body name="cup" pos="0.20 -0.16 0.0112">
+      <joint name="cup_free" type="free"/>
+      <geom name="cup_geom" type="cylinder" size="0.02 0.003" mass="0.06" material="cup_mat" friction="2.0 0.05 0.05" solref="0.02 1" solimp="0.9 0.95 0.001"/>
+    </body>
+
+    <!-- 托盘：地板 + 4 面矮墙（开口朝上） -->
+    <body name="tray" pos="0.20 -0.16 0.0">
+      <geom name="tray_floor" type="box" size="0.07 0.07 0.004" pos="0 0 0.004" material="tray_in"/>
+      <geom name="tray_wall_n" type="box" size="0.07 0.004 0.02" pos="0 0.066 0.02" material="tray_mat"/>
+      <geom name="tray_wall_s" type="box" size="0.07 0.004 0.02" pos="0 -0.066 0.02" material="tray_mat"/>
+      <geom name="tray_wall_e" type="box" size="0.004 0.07 0.02" pos="0.066 0 0.02" material="tray_mat"/>
+      <geom name="tray_wall_w" type="box" size="0.004 0.07 0.02" pos="-0.066 0 0.02" material="tray_mat"/>
+    </body>
+
+    <!-- forma bracket（coacd 分解，真中心孔，静态夹具） -->
+    <body name="bracket" pos="0.28 0.08 0.003">
+      <geom name="bracket_g0" type="mesh" mesh="bracket_p0" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g1" type="mesh" mesh="bracket_p1" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g2" type="mesh" mesh="bracket_p2" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g3" type="mesh" mesh="bracket_p3" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g4" type="mesh" mesh="bracket_p4" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g5" type="mesh" mesh="bracket_p5" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g6" type="mesh" mesh="bracket_p6" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g7" type="mesh" mesh="bracket_p7" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g8" type="mesh" mesh="bracket_p8" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g9" type="mesh" mesh="bracket_p9" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g10" type="mesh" mesh="bracket_p10" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g11" type="mesh" mesh="bracket_p11" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g12" type="mesh" mesh="bracket_p12" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g13" type="mesh" mesh="bracket_p13" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g14" type="mesh" mesh="bracket_p14" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g15" type="mesh" mesh="bracket_p15" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g16" type="mesh" mesh="bracket_p16" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g17" type="mesh" mesh="bracket_p17" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g18" type="mesh" mesh="bracket_p18" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g19" type="mesh" mesh="bracket_p19" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g20" type="mesh" mesh="bracket_p20" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g21" type="mesh" mesh="bracket_p21" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g22" type="mesh" mesh="bracket_p22" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g23" type="mesh" mesh="bracket_p23" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g24" type="mesh" mesh="bracket_p24" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g25" type="mesh" mesh="bracket_p25" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g26" type="mesh" mesh="bracket_p26" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g27" type="mesh" mesh="bracket_p27" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="bracket_g28" type="mesh" mesh="bracket_p28" mass="0.0028" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+    </body>
+
+    <!-- forma 螺栓（z 滑轨导向插入） -->
+    <body name="bolt" pos="0.28 0.08 0.024">
+      <joint name="bolt_slide" type="slide" axis="0 0 1" limited="true" range="-0.016 0.004"/>
+      <geom name="bolt_geom" type="mesh" mesh="bolt" mass="0.03" friction="1.0 0.05 0.05" rgba="0.75 0.75 0.80 1"/>
+      <camera name="cam_insert" mode="targetbodycom" target="bolt" pos="-0.10 0.10 0.10"/>
+    </body>
+
+    <!-- 相机：全景 + 特写 -->
+    <camera name="cam_main" pos="0.55 -0.10 0.55" xyaxes="0.90 0.44 0 -0.26 0.53 0.81" fovy="50"/>
+    <camera name="cam_top" pos="0.24 -0.07 0.75" xyaxes="1 0 0 0 1 0" fovy="45"/>
+    <camera name="cam_reach" mode="targetbody" target="wrist" pos="0.45 0.45 0.55" fovy="40"/>
+    <camera name="cam_task" mode="targetbody" target="tray" pos="0.17 -0.21 0.26" fovy="38"/>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,384 @@
+{
+  "task": "horizontal_pin_insertion_official_rua",
+  "episode": "ep_097",
+  "verified_success": true,
+  "verification": {
+    "success": true,
+    "pin_m": [
+      0.2259,
+      -0.1402,
+      0.0101
+    ],
+    "past_face_mm": -1.1,
+    "pushed_mm": 32.9,
+    "in_channel": true,
+    "not_knocked": true
+  },
+  "contacts": {
+    "contacts": [
+      {
+        "bodies": [
+          "gripper",
+          "bracket"
+        ],
+        "pos": [
+          0.2111,
+          -0.1322,
+          0.0117
+        ],
+        "depth": -0.00083
+      },
+      {
+        "bodies": [
+          "gripper",
+          "bracket"
+        ],
+        "pos": [
+          0.2109,
+          -0.1322,
+          0.0117
+        ],
+        "depth": -0.00083
+      },
+      {
+        "bodies": [
+          "moving_jaw_so101_v1",
+          "bracket"
+        ],
+        "pos": [
+          0.2195,
+          -0.1482,
+          0.0117
+        ],
+        "depth": -0.00146
+      },
+      {
+        "bodies": [
+          "moving_jaw_so101_v1",
+          "bracket"
+        ],
+        "pos": [
+          0.2195,
+          -0.1482,
+          0.0117
+        ],
+        "depth": -0.00147
+      },
+      {
+        "bodies": [
+          "moving_jaw_so101_v1",
+          "bracket"
+        ],
+        "pos": [
+          0.2278,
+          -0.1442,
+          0.0278
+        ],
+        "depth": -0.00163
+      },
+      {
+        "bodies": [
+          "moving_jaw_so101_v1",
+          "bracket"
+        ],
+        "pos": [
+          0.2278,
+          -0.1443,
+          0.0278
+        ],
+        "depth": -0.00163
+      },
+      {
+        "bodies": [
+          "moving_jaw_so101_v1",
+          "bracket"
+        ],
+        "pos": [
+          0.2272,
+          -0.1465,
+          0.0279
+        ],
+        "depth": -0.00065
+      },
+      {
+        "bodies": [
+          "cup",
+          "tray"
+        ],
+        "pos": [
+          0.3215,
+          -0.2323,
+          0.0077
+        ],
+        "depth": -0.00064
+      },
+      {
+        "bodies": [
+          "cup",
+          "tray"
+        ],
+        "pos": [
+          0.3477,
+          -0.2215,
+          0.0077
+        ],
+        "depth": -0.00061
+      },
+      {
+        "bodies": [
+          "cup",
+          "tray"
+        ],
+        "pos": [
+          0.36,
+          -0.24,
+          0.0077
+        ],
+        "depth": -0.00063
+      },
+      {
+        "bodies": [
+          "cup",
+          "tray"
+        ],
+        "pos": [
+          0.34,
+          -0.26,
+          0.0077
+        ],
+        "depth": -0.00067
+      },
+      {
+        "bodies": [
+          "bracket",
+          "bolt"
+        ],
+        "pos": [
+          0.2409,
+          -0.1464,
+          0.0072
+        ],
+        "depth": -0.00033
+      },
+      {
+        "bodies": [
+          "bracket",
+          "bolt"
+        ],
+        "pos": [
+          0.2409,
+          -0.146,
+          0.0064
+        ],
+        "depth": -0.00037
+      },
+      {
+        "bodies": [
+          "bracket",
+          "bolt"
+        ],
+        "pos": [
+          0.227,
+          -0.146,
+          0.0064
+        ],
+        "depth": -0.00037
+      },
+      {
+        "bodies": [
+          "bracket",
+          "bolt"
+        ],
+        "pos": [
+          0.227,
+          -0.1464,
+          0.0072
+        ],
+        "depth": -0.00033
+      },
+      {
+        "bodies": [
+          "bracket",
+          "bolt"
+        ],
+        "pos": [
+          0.227,
+          -0.1432,
+          0.0163
+        ],
+        "depth": -0.00015
+      },
+      {
+        "bodies": [
+          "bracket",
+          "bolt"
+        ],
+        "pos": [
+          0.227,
+          -0.1423,
+          0.0167
+        ],
+        "depth": -0.00012
+      },
+      {
+        "bodies": [
+          "bracket",
+          "bolt"
+        ],
+        "pos": [
+          0.2409,
+          -0.1423,
+          0.0167
+        ],
+        "depth": -0.00012
+      },
+      {
+        "bodies": [
+          "bracket",
+          "bolt"
+        ],
+        "pos": [
+          0.2409,
+          -0.1432,
+          0.0163
+        ],
+        "depth": -0.00015
+      },
+      {
+        "bodies": [
+          "bracket",
+          "bolt"
+        ],
+        "pos": [
+          0.227,
+          -0.1352,
+          0.0055
+        ],
+        "depth": -0.00041
+      },
+      {
+        "bodies": [
+          "bracket",
+          "bolt"
+        ],
+        "pos": [
+          0.2409,
+          -0.1352,
+          0.0055
+        ],
+        "depth": -0.00041
+      },
+      {
+        "bodies": [
+          "bracket",
+          "bolt"
+        ],
+        "pos": [
+          0.2409,
+          -0.1347,
+          0.0062
+        ],
+        "depth": -0.00042
+      },
+      {
+        "bodies": [
+          "bracket",
+          "bolt"
+        ],
+        "pos": [
+          0.227,
+          -0.1347,
+          0.0062
+        ],
+        "depth": -0.00043
+      }
+    ],
+    "cup_z": 0.0104
+  },
+  "command_log": [
+    {
+      "step": 1,
+      "pos": [
+        0.198,
+        -0.14,
+        0.047
+      ],
+      "gripper": 0.0
+    },
+    {
+      "step": 2,
+      "pos": [
+        0.19,
+        -0.14,
+        0.047
+      ],
+      "gripper": 0.0
+    },
+    {
+      "step": 3,
+      "pos": [
+        0.19,
+        -0.14,
+        0.017
+      ],
+      "gripper": 0.0
+    },
+    {
+      "step": 4,
+      "pos": [
+        0.206,
+        -0.14,
+        0.017
+      ],
+      "gripper": 0.0
+    },
+    {
+      "step": 5,
+      "pos": [
+        0.224,
+        -0.14,
+        0.017
+      ],
+      "gripper": 0.0
+    },
+    {
+      "step": 6,
+      "pos": [
+        0.227,
+        -0.14,
+        0.017
+      ],
+      "gripper": 0.0
+    },
+    {
+      "step": 7,
+      "pos": [
+        0.235,
+        -0.14,
+        0.017
+      ],
+      "gripper": 0.0
+    }
+  ],
+  "native_outcome": {
+    "task_success": true,
+    "reason": "seated and verified",
+    "claimed_status": "success",
+    "native_steps": 7,
+    "benchmark": "so101_hinsert",
+    "evaluation_protocol": "single_task",
+    "verification": {
+      "success": true,
+      "pin_m": [
+        0.2259,
+        -0.1402,
+        0.0101
+      ],
+      "past_face_mm": -1.1,
+      "pushed_mm": 32.9,
+      "in_channel": true,
+      "not_knocked": true
+    },
+    "video": "/home/alex/Repo/so101-sim-agent/episodes/ep_097/episode.mp4"
+  }
+}
