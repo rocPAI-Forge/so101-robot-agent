@@ -36,7 +36,8 @@ inject_assets = "\n".join(asset_lines) + '\n    <mesh name="hpin" file="hpin.stl
 base = base.replace('  </asset>', inject_assets)
 
 socket_body = (f'    <body name="bracket" pos="{SOCKET_POS}">\n'
-               + "\n".join(geom_lines) + '\n    </body>\n')
+               + "\n".join(geom_lines)
+               + '\n      <geom name="socket_fiducial" type="box" pos="0.026 0 0.0285" size="0.006 0.006 0.0005" rgba="0.95 0.0 0.95 1" contype="0" conaffinity="0"/>\n    </body>\n')
 pin_body = (f'    <body name="bolt" pos="{PIN_POS}">\n'
             '      <freejoint name="bolt_free"/>\n'
             '      <geom name="bolt_geom" type="mesh" mesh="hpin" mass="0.04" friction="1.5 0.05 0.05" rgba="0.75 0.78 0.85 1"/>\n'

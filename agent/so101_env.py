@@ -61,8 +61,11 @@ class SO101Env:
         time.sleep(max(0.0, duration_s))
         return self.observe()
 
-    def render(self, camera, path):
-        return self._post("/render", {"camera": camera, "path": path})
+    def render(self, camera, path, width=None, height=None):
+        payload = {"camera": camera, "path": path}
+        if width and height:
+            payload.update({"width": int(width), "height": int(height)})
+        return self._post("/render", payload)
 
     def contacts(self):
         return self._post("/debug_contacts", {})

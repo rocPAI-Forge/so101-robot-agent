@@ -110,6 +110,7 @@ class SimEnv:
         self.cameras = [mujoco.mj_id2name(self.m, mujoco.mjtObj.mjOBJ_CAMERA, i)
                         for i in range(self.m.ncam)]
         self.renderer = mujoco.Renderer(self.m, height=360, width=480)
+        self.perc_renderer = mujoco.Renderer(self.m, height=720, width=960)
         # 独立 scratch MjData：所有 IK 探测在副本上做，绝不触碰实时状态 (C14)
         self._scratch = mujoco.MjData(self.m)
         self.lock = threading.RLock()
@@ -531,12 +532,14 @@ class SimEnv:
                             "depth": round(float(c.dist), 5)})
             return {"contacts": out, "cup_z": round(float(self.d.xpos[self.body_cup][2]), 4)}
 
-    def render(self, camera, path=None):
+    def render(self, camera, path=None, width=None, height=None):
         with self.lock:
             if camera not in self.cameras:
                 return None, f"unknown camera {camera}, available: {self.cameras}"
-            self.renderer.update_scene(self.d, camera=camera)
-            rgb = self.renderer.render()
+            use_perc = (width == 960 and height == 720)
+            rnd = self.perc_renderer if use_perc else self.renderer
+            rnd.update_scene(self.d, camera=camera)
+            rgb = rnd.render()
             if path is None:
                 path = str(WORK / f"render_{camera}_{int(time.time())}.png")
             import imageio.v3 as iio  # may not exist; fallback below
@@ -647,7 +650,7 @@ class Handler(BaseHTTPRequestHandler):
                 r, err = ENV.gripper(b["opening"], b.get("duration_s", 1.0))
                 self._send(r if err is None else {"error": err}, 200 if err is None else 400)
             elif self.path == "/render":
-                r, err = ENV.render(b.get("camera", "cam_main"), b.get("path"))
+                r, err = ENV.render(b.get("camera", "cam_main"), b.get("path"), b.get("width"), b.get("height"))
                 self._send(r if err is None else {"error": err}, 200 if err is None else 400)
             elif self.path == "/debug_contacts":
                 self._send(ENV.debug_contacts())

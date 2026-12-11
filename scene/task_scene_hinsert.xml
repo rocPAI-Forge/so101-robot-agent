@@ -4,7 +4,7 @@
   <visual>
     <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
     <rgba haze="0.15 0.25 0.35 1"/>
-    <global azimuth="160" elevation="-20"/>
+    <global azimuth="160" elevation="-20" offwidth="1280" offheight="960"/>
   </visual>
 
   <asset>
@@ -58,6 +58,7 @@
       <geom name="hsocket_g7" type="mesh" mesh="hsocket_p7" mass="0.05" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
       <geom name="hsocket_g8" type="mesh" mesh="hsocket_p8" mass="0.05" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
       <geom name="hsocket_g9" type="mesh" mesh="hsocket_p9" mass="0.05" friction="1.5 0.05 0.05" rgba="0.85 0.55 0.20 1"/>
+      <geom name="socket_fiducial" type="box" pos="0.026 0 0.0285" size="0.006 0.006 0.0005" rgba="0.95 0.0 0.95 1" contype="0" conaffinity="0"/>
     </body>
 
     <body name="bolt" pos="0.193 -0.14 0.010">

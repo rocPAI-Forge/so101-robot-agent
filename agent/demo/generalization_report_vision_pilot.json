@@ -1,0 +1,83 @@
+{
+  "model": "qwen3.8:27b (local Ollama)",
+  "runs": [
+    {
+      "variant": "baseline",
+      "repeat": 1,
+      "episode": "ep_146",
+      "verified_success": true,
+      "turns": 12,
+      "llm_finish_claim": "success",
+      "pushed_mm": 31.8,
+      "past_face_mm": -0.6,
+      "in_channel": true,
+      "failure_reason": null,
+      "elapsed_s": 51.5
+    },
+    {
+      "variant": "pin_x_plus_5mm",
+      "repeat": 1,
+      "episode": "ep_147",
+      "verified_success": true,
+      "turns": 28,
+      "llm_finish_claim": null,
+      "pushed_mm": 26.9,
+      "past_face_mm": -0.4,
+      "in_channel": true,
+      "failure_reason": null,
+      "elapsed_s": 150.1
+    },
+    {
+      "variant": "pin_x_minus_8mm",
+      "repeat": 1,
+      "episode": "ep_148",
+      "verified_success": false,
+      "turns": 12,
+      "llm_finish_claim": "success",
+      "pushed_mm": 38.7,
+      "past_face_mm": -2.2,
+      "in_channel": true,
+      "failure_reason": "pin not seated / drifted",
+      "elapsed_s": 55.7
+    },
+    {
+      "variant": "pin_y_plus_3mm",
+      "repeat": 1,
+      "episode": "ep_149",
+      "verified_success": true,
+      "turns": 18,
+      "llm_finish_claim": "success",
+      "pushed_mm": 31.5,
+      "past_face_mm": -1.8,
+      "in_channel": true,
+      "failure_reason": null,
+      "elapsed_s": 83.5
+    },
+    {
+      "variant": "pin_y_minus_3mm",
+      "repeat": 1,
+      "episode": "ep_150",
+      "verified_success": true,
+      "turns": 18,
+      "llm_finish_claim": "success",
+      "pushed_mm": 31.5,
+      "past_face_mm": -1.8,
+      "in_channel": true,
+      "failure_reason": null,
+      "elapsed_s": 74.6
+    },
+    {
+      "variant": "socket_x_plus_6mm",
+      "repeat": 1,
+      "episode": "ep_151",
+      "verified_success": true,
+      "turns": 20,
+      "llm_finish_claim": "success",
+      "pushed_mm": 36.5,
+      "past_face_mm": -0.4,
+      "in_channel": true,
+      "failure_reason": null,
+      "elapsed_s": 81.3
+    }
+  ]
+}

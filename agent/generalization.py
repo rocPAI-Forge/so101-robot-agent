@@ -26,9 +26,13 @@ def main():
     ap.add_argument("--repeat", type=int, default=1)
     ap.add_argument("--only", default=None, help="comma-separated variant names")
     ap.add_argument("--summarize-only", action="store_true", help="rebuild report from existing episode agent_result.json")
+    ap.add_argument("--tag", default="generalization_report.json", help="report filename inside agent/demo/")
     args = ap.parse_args()
 
-    report_path = os.path.join(os.path.dirname(__file__), "demo", "generalization_report.json")
+    report_path = os.path.join(os.path.dirname(__file__), "demo", args.tag)
+    report = {"model": "qwen3.8:27b (local Ollama)",
+              "perception": "top_down_rgb_fiducial" if agent_insert.USE_VISION else "sim_state",
+              "runs": []}
     os.makedirs(os.path.dirname(report_path), exist_ok=True)
 
     if args.summarize_only:
