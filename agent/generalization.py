@@ -62,8 +62,6 @@ def main():
         wanted = set(args.only.split(","))
         selected = [v for v in VARIANTS if v["name"] in wanted]
 
-    report = {"model": "qwen3.8:27b (local Ollama)", "runs": []}
-
     for v in selected:
         for rep in range(args.repeat):
             tag = v["name"] if args.repeat == 1 else f"{v['name']}#{rep + 1}"

@@ -7,7 +7,13 @@ peg-in-hole** task with **real contact physics** (no teleport / no scripted carr
 
 ## What it does
 The steel pin starts lying in a flat anti-roll guided channel. The agent:
-1. **Perceives** — reads the pin/socket/end-effector state (`observe`).
+1. **Perceives (vision-first)** — by default (`VISION=1`), object poses come ONLY
+   from the 960×720 overhead RGB camera (`cam_top`): a magenta fiducial on the
+   socket gives the bore entrance X and channel centreline Y, and steel segmentation
+   inside the channel ROI gives the pin back-face X/Y (`vision_perception.py`, pure
+   NumPy + Pillow). The LLM also receives the arm's own forward-kinematics `eef_site_m`.
+   No MuJoCo object ground truth is sent to the LLM (`VISION=0` enables a state-based
+   ablation). Ground truth is used exclusively by the offline verifier.
 2. **Reasons** — the LLM plans the action sequence from the live state (approach
    behind the pin, descend to push height, push in segments, apply pressure, verify).
 3. **Acts** — one RUA tool call per turn (`move` / `grasp` / `hold` / `finish`).
@@ -75,23 +81,36 @@ One-command helper: `./run.sh`
 - `demo/` — two verified episodes (video + full LLM trace + verdict).
 
 ## Generalization benchmark (`generalization.py`)
-Variants are applied live via `POST /reset {"variant": ...}`; the agent and verifier read the
-actual pin spawn and socket face from `/observe` each episode. 6 variants x 2 repeats = 12 runs,
-**10/12 passed independent physical verification**:
+Variants are applied live via `POST /reset {"variant": ...}`; the agent localizes the
+pin and socket from `cam_top` RGB on every episode. 6 variants x 2 repeats = 12 runs:
 
-| Variant | Success | Pushed | Past face | Failure mode |
+- **Vision-only (`VISION=1`, default): 12/12 passed independent physical verification**
+  (`demo/generalization_report_vision_r2.json`, episodes `ep_152`–`ep_163`). Final back-face
+  gap to the entrance face is -0.4 to -0.6 mm across all 12 runs.
+
+| Variant | Vision-only | Pushed (vision) | Past face (vision) | State-based ablation (`VISION=0`) |
 |---|---|---|---|---|
-| baseline | 2/2 | 32.8 mm | -1.2 mm | — |
-| pin_x_plus_5mm | 0/2 | 25.9 mm | -3.1 mm | lateral pin shift -> jaw wedging 3.1 mm before entrance |
-| pin_x_minus_8mm | 2/2 | 40.3 mm | -1.7 mm | — |
-| pin_y_plus_3mm | 2/2 | 33.5 mm | -1.5 mm | — |
-| pin_y_minus_3mm | 2/2 | 33.8 mm | -1.2 mm | — |
-| socket_x_plus_6mm | 2/2 | 36.9 mm | -1.1 mm | — |
+| baseline | 2/2 | 31.8 mm | -0.6 mm | 2/2 (-1.2 mm) |
+| pin_x_plus_5mm | 2/2 | 26.7 mm | -0.6 mm | 0/2 (wedged at -3.1 mm) |
+| pin_x_minus_8mm | 2/2 | 40.4 mm | -0.5 mm | 2/2 (-1.7 mm) |
+| pin_y_plus_3mm | 2/2 | 32.8 mm | -0.5 mm | 2/2 (-1.5 mm) |
+| pin_y_minus_3mm | 2/2 | 32.8 mm | -0.5 mm | 2/2 (-1.2 mm) |
+| socket_x_plus_6mm | 2/2 | 36.5 mm | -0.4 mm | 2/2 (-1.1 mm) |
+
+Key physical details for the vision policy:
+- The gripper tongue contacts ~6.7 mm ahead of `eef_site_m`; approach at `pin_x - 0.009`
+  so the tongue starts 2.3 mm behind the pin (descending with tongue overlap jams an
+  already-partially-inserted pin sideways).
+- Once the pin tip is inside the roofed bore, the top-down camera cannot see the tip.
+  After an unoccluded check from `(prev_x - 0.035, channel_y, 0.09)`, the agent switches
+  to a slow final seating push to `socket_entrance_x + 0.002` against the socket face
+  hard-stop using proprioception + fiducial pose, then finishes immediately.
 
 ## Honest limits
-- The pin seats to the socket entrance face (within ~1.3 mm) and is pushed deep into
-  the bore; the last millimetre is limited by the gripper's physical reach, not by a
+- The pin seats flush with the socket entrance face (within ~0.6 mm in the 12/12 vision
+  benchmark); the last millimetre is limited by the gripper's physical reach, not by a
   fault. It is a real, substantial, repeatable insertion — not a full blind-bore seat.
-- The LLM brain is a local 27B thinking model; runs are turn-budgeted and time-boxed.
-- No privileged simulator ground truth is given to the LLM beyond the standard
-  observation channel (state + rendered views), matching the RUA "Realistic" principle.
+- The LLM brain is a local 27B thinking model (~52–115 s per episode, 12–28 turns).
+- Vision-only runs rely on a high-contrast fiducial on the socket (simulating the
+  printed ArUco marker planned for the real arm, see `../REAL_HARDWARE_PLAN.md`) and a
+  controlled top-down lighting/camera setup.

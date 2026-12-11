@@ -6,7 +6,10 @@ SO-101 机械臂在 MuJoCo 物理仿真中的真实接触操作闭环：**本地
 - **真实物理插入**：水平销钉经 coacd 凸分解的真孔插座分段推入（无瞬移/无磁吸，销钉尾端与入口面齐平误差 < 2 mm）。
 - **本地 LLM 闭环**：Ollama `qwen3.8:27b` 通过 RUA Direct 兼容工具（`observe/move/grasp/release/hold/finish`）驱动 SO-101 完成水平插入，固定任务 3/3 通过独立物理校验（ep_094 / ep_095 / ep_096）。
 - **官方 `uni-robot-agent` 适配**：新增 `uni_robot_agent.integrations.so101`（`clean` / `direct` profile），官方 `EnvironmentClient` 抓帧、位姿步进与结束校验全链路跑通（ep_097）。
-- **泛化评估**：6 个物理变体（销钉出生 X/Y 偏移 + 插座平移）× 2 次共 12 轮，**独立物理校验通过 10/12**（基准 2/2、X+5mm 0/2、X−8mm 2/2、Y+3mm 2/2、Y−3mm 2/2、插座平移 2/2）。失败的两轮均卡在入口前 3.1 mm 的侧向楔紧，详见 `agent/demo/generalization_report.json`。
+- **纯视觉感知闭环（无仿真特权坐标）**：默认 `VISION=1`。LLM 只接收 960×720 顶视相机 `cam_top` 的视觉估计——插座顶面品红基准块解算入口面 X / 槽中心 Y（`vision_perception.py`，纯 NumPy+Pillow），通道 ROI 内钢销分割估计销钉尾端，外加机械臂自身正运动学 `eef_site_m`；末段结合舌面几何（接触点在 site 前 6.7mm）做慢速顶推收尾。MuJoCo 真值仅用于离线 `verify()` 与标注图对比。
+- **泛化评估（纯视觉 12/12 vs 状态感知 10/12）**：
+  - **纯视觉 6 变体 × 2 次 = 12/12 通过独立物理校验**（`agent/demo/generalization_report_vision_r2.json`，ep_152–ep_163）：基准、X±、Y±、插座平移+6mm 全部 2/2，包括状态感知版曾 0/2 失败的 X+5mm；末态尾端距入口面 −0.4~−0.6mm。
+  - 早期状态感知对照组为 10/12（X+5mm 因侧向楔紧 0/2，见 `generalization_report_state.json`）。
 - **真机未来计划**：见 [REAL_HARDWARE_PLAN.md](REAL_HARDWARE_PLAN.md)。
 
 ## 目录结构
@@ -30,6 +33,6 @@ SO101_PORT=8382 MUJOCO_GL=egl SO101_SCENE=scene/task_scene_hinsert.xml python so
 # 2. 运行本地 LLM agent 闭环
 cd agent && PORT=8382 python agent_insert.py
 
-# 3. 运行 6 变体泛化基准
-python generalization.py --repeat 2
+# 3. 运行 6 变体 × 2 次泛化基准（默认 VISION=1 纯视觉，VISION=0 为状态感知对照）
+python generalization.py --repeat 2 --tag generalization_report_vision_r2.json
 ```
